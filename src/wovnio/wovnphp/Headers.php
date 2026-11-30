@@ -76,7 +76,9 @@ class Headers
             $this->pathname = $this->removeLang($exploded[0]);
         }
         $this->query = (!isset($exploded[1])) ? '' : $exploded[1];
-        $this->query = $this->removeLang($this->query);
+        if ($store->settings['url_pattern_name'] === 'query') {
+            $this->query = $this->removeLang($this->query);
+        }
         $urlQuery = strlen($this->query) > 0 ? '?' . $this->query : '';
 
         $this->pathnameKeepTrailingSlash = $this->pathname;
