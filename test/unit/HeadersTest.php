@@ -1743,4 +1743,19 @@ class HeadersTest extends TestCase
 
         $this->assertEquals('ja', $headers->urlLanguage());
     }
+
+    public function testQueryStringPreservedWithDefaultLangAliasAndPathPattern()
+    {
+        $settings = array(
+            'default_lang' => 'en',
+            'supported_langs' => array('en', 'ja', 'fr'),
+            'custom_lang_aliases' => array('en' => 'en'),
+            'url_pattern_name' => 'path'
+        );
+        $env = EnvFactory::makeEnvFromUrl('https://www.example.com/en/access?test=123');
+        list($store, $headers) = StoreAndHeadersFactory::fromFixture('default', $settings, $env);
+
+        $this->assertEquals('test=123', $headers->query);
+        $this->assertEquals('https://www.example.com/en/access?test=123', $headers->url);
+    }
 }
